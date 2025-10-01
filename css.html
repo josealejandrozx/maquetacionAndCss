@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universidad de Córdoba</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+   
+    .green-line {
+      width: 100%;
+      height: 4px;
+      background-color: #2a7c2a;
+    }
+
+    .top-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 5px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-menu {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .top-menu a {
+      text-decoration: none;
+      color: #2a7c2a;
+      font-size: 15px;
+      font-weight: 400;
+      padding: 0 14px;
+      border-right: 1px solid #ccc;
+    }
+
+    .top-menu a:last-child {
+      border-right: none;
+    }
+
+   
+    .top-icons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-box {
+      background-color: #f0f0f0;
+      padding: 4px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .icon-box img {
+      width: 14px;
+      height: 14px;
+      filter: invert(34%) sepia(97%) saturate(750%) hue-rotate(90deg) brightness(95%) contrast(90%);
+      transition: 0.3s;
+    }
+
+    
+    .icon-box:hover {
+      background-color: #2a7c2a;
+    }
+
+    .icon-box:hover img {
+      filter: brightness(0) invert(1);
+    }
+
+    
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      
+      padding: 15px 20px;
+      background-color: #fff;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      height: 80px;
+    }
+
+    .logo-text {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo-sub {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .main-menu {
+      display: flex;
+      gap: 40px;
+      font-weight: bold;
+      margin-left: 700px;
+    }
+
+    .main-menu a {
+      text-decoration: none;
+      color: #000;
+      font-size: 14.5px;
+    }
+
+    .main-menu a.green {
+      color: #2a7c2a;
+    }
+
+   
+    .search-icon {
+      font-size: 18px;
+      cursor: pointer;
+      color: #a0ce4e;;
+    }
+
+    /* Banner */
+    .banner {
+      width: 100%;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid #e0e0e0;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 650px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .banner img { height: 320px; }
+    }
+
+    @media (max-width: 480px) {
+      .banner img { height: 220px; }
+      .top-menu { display: none; }
+    }
+
+   
+    .stats-section {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      text-align: center;
+      padding: 20px 20px;
+      background-color: #f7f7f7;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      flex: 1;
+      min-width: 180px;
+      margin: 15px;
+    }
+
+    .stat-box img {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 2px;
+      filter: invert(73%) sepia(35%) saturate(850%) hue-rotate(40deg) brightness(92%) contrast(92%);
+
+
+
+    }
+    .stat-box .stat-icon-large {
+       width: 85px;  
+        height: 85px;
+       margin-bottom: 10px; 
+}
+
+    .stat-box h2 {
+      font-size: 38px;
+      font-weight: normal;
+      color: #85ca2f;
+      margin: 0;
+     
+    }
+
+    .stat-box p {
+      font-size: 16px;
+      color: #333;
+      margin-top: 2px;
+    }
+
+
+   
+.noticias {
+  width: 100%;
+  background-color: #f7f7f7; 
+  padding: 10px 20px 50px 20px; 
+  box-sizing: border-box;
+  margin-top: 2px;             
+}
+
+.noticias-contenido {
+  max-width: 1000px; 
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  grid-gap: 15px;
+}
+
+.noticia img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover; 
+}
+
+.noticia.grande {
+  grid-column: 1 / 3; 
+  height: 450px; 
+}
+
+.noticia:not(.grande) {
+  height: 340px; 
+}
+
+
+/* 📱 Responsivo */
+@media (max-width: 768px) {
+  .noticias-contenido {
+    max-width: 100%; 
+    grid-template-columns: 1fr;
+  }
+  .noticia.grande {
+    grid-column: 1;
+    height: auto;
+  }
+  .noticia:not(.grande) {
+    height: auto;
+  }
+}
+
+
+.galeria {
+  width: 100%;
+  background-color: #f7f7f7;
+  padding: 40px 60px;   
+  box-sizing: border-box;
+  margin-top: 0;
+}
+
+.galeria-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;            
+  flex-wrap: wrap;
+}
+
+.galeria-item {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 350px;
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 450px;      
+  object-fit: cover;    
+  display: block;
+}
+
+
+
+.galeria-item::before,
+.galeria-item::after {
+  content: "";
+  position: absolute;
+  left: -50px;           
+  right: -50px;         
+  height: 1px;
+  background-color: 
+#d2d3d4; 
+}
+
+.galeria-item::before {
+  top: 0;               
+}
+
+.galeria-item::after {
+  bottom: 0;             
+}
+
+
+.imagen-full {
+  background-color: #f7f7f7; 
+}
+
+.imagen-full img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 1px; 
+}
+
+
+.canal {
+  background-color: #f2f2f2; 
+   padding: 30px 65px 40px 40px;       
+  margin-top: 40px;          
+}
+
+.canal h2 {
+  font-size: 35px;
+  font-weight: bold;
+  margin-bottom: 50px;  
+  text-align: left;     
+}
+
+.canal h3 {
+  font-size: 20px;
+  font-weight: normal;
+  margin-top: 30px;  
+  text-align: right;  
+  color: #000;       
+}
+
+.canal-contenedor {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  flex-wrap: wrap; 
+  gap: 40px;       
+}
+
+.canal-contenedor img {
+  width: 23%;       
+  height: auto;
+  border-radius: 0; 
+  display: block;
+}
+
+.imagen-full2 {
+  background-color: #f7f7f7; 
+}
+
+.imagen-full2 img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 20px; 
+}
+
+.servicios {
+  background-color: #f2f2f2;
+  padding: 100px 0 40px 0;   
+  border-top: 8px solid #fff;
+  position: relative;
+  margin-top: 0px;
+}
+
+
+.servicios .info-superior {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-weight: bold;
+  font-size: 18px;
+  color: #000;
+  margin: 0;
+}
+
+
+.servicios-contenedor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 2px; 
+  margin-top: 140px;   
+  margin-bottom: 85px; 
+  max-width: 100%;
+}
+
+
+.servicios-contenedor img {
+  height: 80px;
+  width: auto;
+  border: 1px solid #ccc;
+  display: block;
+}
+
+
+.redes {
+  margin-left: 40px;
+  text-align: left;
+}
+
+.redes p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.redes-iconos {
+  display: flex;
+  gap: 15px;
+}
+
+.redes-iconos  img {
+  width: 35px;
+  height: 35px;
+  transition: transform 0.2s;
+}
+
+.redes-iconos  img:hover {
+  transform: scale(1.1);
+}
+
+
+.espacio-footer {
+  height: 100px; 
+  background: #fff;
+}
+
+.footer {
+  position: relative;
+  background-color: #f9f9f9; 
+  color: #000;
+  font-size: 14px;
+  line-height: 1.6;
+  border: 1px solid #e9eaee; 
+  overflow: hidden; 
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -150px;           
+  right: -600px;        
+  width: 1800px;        
+  height: 1200px;       
+  background: url("imagenes/logo u.png") no-repeat center;
+  background-size: contain;
+  opacity: 0.08;        
+  pointer-events: none;
+  transform: rotate(-18deg); 
+}
+
+
+
+
+
+
+
+
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 20px 40px 20px;
+  position: relative;
+  z-index: 1; 
+}
+
+.footer-columna p {
+  margin: 4px 0;
+}
+
+.footer-columna p strong {
+  font-weight: bold;
+}
+
+.footer-divider {
+  border: none;
+  border-top: 1px solid #000;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+
+.footer-bottom {
+  text-align: center;
+  font-size: 12px;
+  padding: 15px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid #ccc;
+  position: relative;
+  z-index: 1;
+}
+
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+
+  
+  <div class="green-line"></div>
+
+ 
+  <div class="top-bar">
+    <div class="top-menu">
+      <a href="#">Aspirantes</a>
+      <a href="#">Estudiantes</a>
+      <a href="#">Egresados</a>
+      <a href="#">Docentes</a>
+      <a href="#">Administrativos</a>
+      <a href="#">Bienestar</a>
+      <a href="#">Campus Virtual</a>
+      <a href="#">Academusoft</a>
+      <a href="#">Centro de Idiomas</a>
+      <a href="#">Biblioteca</a>
+      <a href="#">Pagos en línea</a>
+      <a href="#">Gov.co</a>
+      <a href="#">Transparencia</a>
+    </div>
+    <div class="top-icons">
+      <div class="icon-box"><img src="iconos/facebook.svg" alt="Facebook"></div>
+      <div class="icon-box"><img src="iconos/twitter.svg" alt="Twitter"></div>
+      <div class="icon-box"><img src="iconos/youtube.svg" alt="YouTube"></div>
+      <div class="icon-box"><img src="iconos/tiktok.svg" alt="TikTok"></div>
+      <div class="icon-box"><img src="iconos/instagram.svg" alt="Instagram"></div>
+      <div class="icon-box"><img src="iconos/tiktok.svg" alt="TikTok"></div>
+    </div>
+  </div>
+
+  <!-- Logo y menú principal -->
+  <div class="header">
+    <div class="logo">
+      <img src="imagenes/logo u.png" alt="Logo Universidad de Córdoba">
+      <div>
+        <span class="logo-sub">UNIVERSIDAD DE</span>
+        <span class="logo-text">CÓRDOBA</span>
+      </div>
+    </div>
+    <div class="main-menu">
+      <a href="#">INSTITUCIONAL</a>
+      <a href="#">ACADEMIA</a>
+      <a href="#">INVESTIGACIÓN</a>
+      <a href="#">EXTENSIÓN</a>
+      <a href="#">ADMISIONES</a>
+      <a href="#">INTERNACIONALIZACIÓN</a>
+    </div>
+    <div class="search-icon">
+      🔍
+    </div>
+  </div>
+
+
+  <div class="banner">
+    <img src="imagenes/img1.png" alt="Banner img1">
+  </div>
+
+  <!-- Sección de estadísticas -->
+  <div class="stats-section">
+    <div class="stat-box">
+      <img src="iconos/graduate.svg" alt="Programas Alta Calidad">
+      <h2>015</h2>
+      <p>Programas con acreditación alta calidad</p>
+    </div>
+    <div class="stat-box">
+      <img src="iconos/world.svg" alt="Acreditación Internacional">
+      <h2>02</h2>
+      <p>Programas con acreditación internacional</p>
+    </div>
+    <div class="stat-box">
+      <img src="iconos/id-card.svg" alt="Estudiantes matriculados">
+      <h2>014669</h2>
+      <p>Total estudiantes matriculados</p>
+    </div>
+    <div class="stat-box">
+      <img src="iconos/home.svg" alt="Alta Calidad Renovación">
+      <h2>02023</h2>
+      <p>Acreditación Alta Calidad renovación</p>
+    </div>
+    <div class="stat-box">
+      <img src="iconos/estadisticas.svg" alt="Gráfica" class="stat-icon-large">
+      
+      <p>Consulta Nuestras Estadísticas</p>
+    </div>
+  </div>
+
+ <section class="noticias">
+  <div class="noticias-contenido">
+    <div class="noticia grande">
+      <img src="imagenes/imag4.png" alt="Noticia 1">
+    </div>
+
+    <div class="noticia">
+      <img src="imagenes/imag2.png" alt="Noticia 2">
+    </div>
+
+    <div class="noticia">
+      <img src="imagenes/imag3.png" alt="Noticia 3">
+    </div>
+  </div>
+</section>
+
+<section class="galeria">
+  <div class="galeria-contenido">
+    <div class="galeria-item">
+      <img src="imagenes/imag5.png" alt="Imagen 1">
+    </div>
+    <div class="galeria-item">
+      <img src="imagenes/imag6.png" alt="Imagen 2">
+    </div>
+    <div class="galeria-item">
+      <img src="imagenes/imag7.png" alt="Imagen 3">
+    </div>
+    <div class="galeria-item">
+      <img src="imagenes/imag8.png" alt="Imagen 4">
+    </div>
+  </div>
+  
+</section>
+
+<div class="imagen-full">
+  <img src="imagenes/imag9.png" alt="Imagen de fondo">
+</div>
+
+<section class="canal">
+  <h2>Nuestro Canal</h2>
+  <div class="canal-contenedor">
+    <img src="imagenes/imag10.png" alt="Canal 1">
+    <img src="imagenes/imag11.png" alt="Canal 2">
+    <img src="imagenes/imag12.png" alt="Canal 3">
+    <img src="imagenes/imag13.png" alt="Canal 4">
+  </div>
+  <h3> Historial De Noticias
+       Eventos Anteriores
+  </h3>
+</section>
+
+
+<div class="imagen-full2">
+    <img src="imagenes/imag14.png" alt="Imagen de fondo 2">
+</div>
+
+<section class="servicios">
+    <h3 class="info-superior">
+    Historial Noticias | Eventos Anteriores
+  </h3>
+  <div class="servicios-contenedor">
+    <img src="imagenes/imag15.png" alt="Servicio 1">
+    <img src="imagenes/imag16.png" alt="Servicio 2">
+    <img src="imagenes/imag17.png" alt="Servicio 3">
+    <img src="imagenes/imag18.png" alt="Servicio 4">
+    <img src="imagenes/imag19.png" alt="Servicio 5">
+    <img src="imagenes/imag20.png" alt="Servicio 6">
+  </div>
+
+  <div class="redes">
+    <p>Encuéntranos</p>
+    <div class="redes-iconos">
+       <img src="iconos/facebooksito.png" alt="Facebook">
+       <img src="iconos/twitersito.png" alt="Twitter">
+       <img src="iconos/youtubesito.png" alt="YouTube">
+       <img src="iconos/instagramsito.png" alt="Instagram">
+       <img src="iconos/whatsappsito.png" alt="WhatsApp">
+       <img src="iconos/correosito.png" alt="Email">
+    </div>
+  </div>
+</section>
+
+
+<div class="espacio-footer"></div>
+
+<footer class="footer">
+  <!-- Sección superior con columnas -->
+  <div class="footer-top">
+    <div class="footer-columna">
+      <p><strong>Pregrado</strong> &nbsp; <strong>Postgrado</strong></p>
+      <p>Campus virtual – Repositorio</p>
+      <p>Tableau – Nuestras Cifras</p>
+      <p>Bienestar universitario</p>
+      <p>Atención al Ciudadano</p>
+    </div>
+
+    <div class="footer-columna">
+      <p><strong>Mesa de ayuda – ORFEO</strong></p>
+      <p>SIGEC – Documentos</p>
+      <p>PQRSyD – Indicadores</p>
+      <p>Transparencia y acceso a la información</p>
+    </div>
+
+    <div class="footer-columna">
+      <p><strong>Comunicaciones</strong> Dependencias</p>
+      <p>Glosario – Bibliotecas</p>
+      <p>Revistas – OPCA – IIBT</p>
+      <p>Gestión Documental</p>
+      <p>Boletines – Laboratorios</p>
+      <p>Imprenta Nacional</p>
+    </div>
+
+    <div class="footer-columna">
+      <p><strong>Contratación</strong></p>
+      <p>Mecanismos de Control</p>
+      <p>Planeación – Servicios TIC</p>
+      <p>Información financiera</p>
+      <p>Internacionalización</p>
+    </div>
+
+    <div class="footer-columna">
+      <p><strong>Equidad social</strong></p>
+      <p>Derechos pecuniarios</p>
+      <p>Rendición de cuentas</p>
+      <p>Córdoba Transformada</p>
+      <p>Todos seguros y saludables</p>
+      <p>Ambiente U</p>
+    </div>
+
+    <div class="footer-columna">
+      <p><strong>Convocatorias</strong></p>
+      <p>Trámites</p>
+      <p>Notificaciones Judiciales</p>
+      <p>Unidad de salud</p>
+      <p>Todo sobre Covid-19</p>
+      <p>SUIN – EKOGUI</p>
+    </div>
+  </div>
+
+  
+  <hr class="footer-divider">
+
+  <!-- Sección inferior -->
+  <div class="footer-bottom">
+    <p>
+      Carrera 6 No. 77-305 Montería - Córdoba, Colombia | Código Postal: 230002 | 
+      PBX: 57-6047862396 | Nit: 891080031-3 | contacto@correo.unicordoba.edu.co – 
+      Línea Anticorrupción: +57 604-7862396 ext 1030
+    </p>
+    <p>
+      <strong>La Universidad de Córdoba</strong>, es una Institución de educación superior sujeta 
+      a inspección y vigilancia por el Ministerio de Educación Nacional.
+    </p>
+    <p>
+      Mapa de sitio, Ley de protección de datos, Política de privacidad, Transparencia y acceso 
+      a la información, PQRSyD contacto@correo.unicordoba.edu.co – 
+      notificacionesjudiciales@correo.unicordoba.edu.co
+    </p>
+  </div>
+</footer>
+
+
+
+
+
+</body>
+</html>
